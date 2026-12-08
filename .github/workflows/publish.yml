@@ -17,6 +17,18 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # A PyPI version can never be re-uploaded, and the build takes its
+      # version from _version.py, not from the tag. Without this check a tag
+      # pushed before the bump would publish the OLD version under the new tag.
+      - name: Verify the pushed tag matches _version.py
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(sed -nE 's/^__version__ = "([^"]+)"$/\1/p' src/nimbio_community_api/_version.py)"
+          echo "tag=$GITHUB_REF_NAME (=> $TAG), _version.py=$PKG"
+          if [ -z "$PKG" ] || [ "$TAG" != "$PKG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match _version.py version '$PKG'" >&2
+            exit 1
+          fi
       - name: Build sdist + wheel
         run: |
           python -m pip install --upgrade pip build
@@ -25,6 +37,12 @@ jobs:
         run: |
           pip install twine
           twine check dist/*
+      - name: Verify the built files carry the tag's version
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          ls dist/
+          test -f "dist/nimbio_community_api-$V.tar.gz"
+          test -f "dist/nimbio_community_api-$V-py3-none-any.whl"
       - uses: actions/upload-artifact@v5
         with:
           name: dist

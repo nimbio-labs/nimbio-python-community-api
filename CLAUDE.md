@@ -57,7 +57,7 @@ Keep coverage at/near 100% (CI enforces a 95% floor). `AGENTS.md` is the LLM/age
 
 1. Bump `__version__` in `src/nimbio_community_api/_version.py` and add a dated section to `CHANGELOG.md`.
 2. Update the customer-facing changelogs in `nimbioCore` (`nimbioCore/changelogs/python-sdk.md` and `nimbioCore/marketing-changelogs/python-sdk.md`).
-3. Tag `vX.Y.Z` and push the tag — `.github/workflows/publish.yml` builds and publishes to PyPI via Trusted Publishing (OIDC; no stored token). A PyPI version cannot be re-uploaded, so only tag when ready.
+3. Tag `vX.Y.Z` and push the tag — `.github/workflows/publish.yml` builds and publishes to PyPI via Trusted Publishing (OIDC; no stored token). A PyPI version cannot be re-uploaded, so only tag when ready. The workflow refuses a tag that does not match `_version.py` (and checks the built file names), so bump first, then tag.
 
 ## Related
 
