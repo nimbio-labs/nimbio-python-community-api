@@ -5,6 +5,16 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
+Account open history and GuestView directory-call events for account keys, an
+`integration` option for attribution, and member key expiry. Requires
+`api.nimbio.com` 0.13.0 for the account operations.
+
+**0.7.0 was never published to PyPI.** This is the first release on PyPI since
+0.6.0, so it also ships everything in the 0.7.0 section below (single-entry
+access codes). Upgrading from 0.6.0, read both sections.
+
 ### Added
 
 - **`integration="<slug>/<version>"`** on `NimbioClient` and
@@ -42,8 +52,21 @@ adheres to [Semantic Versioning](https://semver.org/).
   `ACCOUNT_KEY_CAPABILITIES`. Errors: 404 `key_not_found` /
   `feature_not_enabled`, 403 `not_account_key` / `oauth_not_permitted`, 400
   `invalid_window`, 422 `invalid_datetime`.
+- **`Member.installer_grant`, and expiry on member keys.** A member reports
+  `installer_grant` when they are on the roster only because a Nimbio installer
+  was granted a temporary key (7 days, unshareable, revocable). Each entry in
+  `Member.keys` with an end date carries `expires_at` (UTC
+  `"YYYY-MM-DD HH:MM:SS"`), `expires_at_valid` and `installer_grant`. Purely
+  additive: `disabled` still means revoked only, so read `expires_at_valid` for
+  "is this key currently in force?".
 
-## [0.7.0] - 2026-09-01
+### Changed
+
+- Docs: "event keys" are now "event links" in docstrings and the README. No API
+  change; `features.event_keys`, `event_keys_override` and `event_keys_enabled`
+  keep their names.
+
+## [0.7.0] - 2026-09-01 — never published to PyPI; first released in 0.8.0
 
 Single-entry access codes: a community can now run one "Enter access code"
 field for everyone instead of a PIN per member, and this release exposes the
