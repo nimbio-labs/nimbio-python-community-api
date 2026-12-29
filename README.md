@@ -481,7 +481,7 @@ The unit roster a property-management system treats as its system of record.
 home = client.community.add_home("12 Elm St, Unit 3")
 client.community.update_home(home.home_id, owner_occupied=True)
 
-# Access lapses on its own instead of a CM remembering to revoke it.
+# Informational only: it does not end access. Remove the member separately.
 client.community.set_move_out_date(4021, "2026-12-31")
 client.community.set_move_out_date(4021, None)          # clear
 ```

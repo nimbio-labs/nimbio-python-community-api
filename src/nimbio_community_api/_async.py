@@ -887,8 +887,10 @@ class _AsyncCommunity:
 
     async def set_move_out_date(self, account_community_id: int,
                           move_out_date: Optional[str]) -> MoveOutDate:
-        """Record (or clear) a member's move-out date, so their access lapses
-        without anyone remembering to revoke it.
+        """Record (or clear) a member's move-out date.
+
+        The date is informational: the member's keys keep working after it
+        passes, so remove the member or disable their keys separately.
 
         ``move_out_date`` is ``'YYYY-MM-DD'``; pass ``None`` to clear a date
         already set. The value is always sent, null included — an absent field
