@@ -1254,7 +1254,7 @@ make check       # lint + type-check + coverage (what CI runs)
 make build       # build sdist + wheel
 ```
 
-To run the suite across every installed Python (3.9–3.13) in isolated envs, use
+To run the suite across every installed Python (3.10–3.13) in isolated envs, use
 [`tox`](https://tox.wiki):
 
 ```bash

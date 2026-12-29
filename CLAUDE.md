@@ -18,7 +18,7 @@ It wraps the `nimbio-public-api` service. It does **not** talk to kindlyWAMP or 
 
 ## Tech Stack
 
-- **Language**: Python 3.9+ (`from __future__ import annotations` everywhere → keep runtime 3.9-compatible)
+- **Language**: Python 3.10+ (`from __future__ import annotations` everywhere → keep runtime 3.10-compatible)
 - **Only runtime dependency**: `httpx`
 - **Build backend**: hatchling (`src/` layout; version in `src/nimbio_community_api/_version.py`)
 - **Tests**: pytest + `respx` (fully mocked — no network) + pytest-cov
@@ -48,7 +48,7 @@ make test         # pytest
 make cov          # pytest with coverage
 make check        # lint + type-check + coverage (what CI runs)
 make build        # sdist + wheel
-tox               # full matrix (py39-py313 + lint + type) in isolated envs
+tox               # full matrix (py310-py313 + lint + type) in isolated envs
 ```
 
 Keep coverage at/near 100% (CI enforces a 95% floor). `AGENTS.md` is the LLM/agent usage cheat sheet — update it when the public surface changes.
